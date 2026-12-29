@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+
+    <title>CAMPUSVERSE | SST Campus</title>
+
+    <meta name="description"
+        content="Explore SST Campus through an interactive 3D campus resource finder.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">CV</span>
+
+            <span class="brand-name">
+                CAMPUS<span>VERSE</span>
+                <small>SST CAMPUS EXPLORER</small>
+            </span>
+        </a>
+
+        <nav class="top-nav">
+            <a href="#explore" class="nav-link active">Explore</a>
+            <a href="#facilities" class="nav-link">Facilities</a>
+        </nav>
+
+        <div class="top-actions">
+
+            <span class="live-pill">
+                <i></i> CAMPUS DIRECTORY
+            </span>
+
+            <button id="favouritesToggle"
+                class="icon-button"
+                aria-label="Show favourites">
+                ♡
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="explore">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span></span>
+                    YOUR CAMPUS, CONNECTED
+                </div>
+
+                <h1>
+                    Explore beyond<br>
+                    the <em>classroom.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Your interactive guide to SST Campus.
+                    Discover spaces, check facility hours
+                    and find your next destination.
+                </p>
+
+                <a href="#campus-map" class="primary-cta">
+                    Explore campus <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <div class="hero-stat-card">
+
+                <div class="stat-orbit">✳</div>
+
+                <div class="stat-label">
+                    CAMPUS DISCOVERY
+                </div>
+
+                <div class="stat-value">
+                    One map.<br>
+                    <span>Everywhere.</span>
+                </div>
+
+                <div class="stat-foot">
+                    <span class="pulse-dot"></span>
+                    Explore the campus in 3D
+                </div>
+
+            </div>
+
+            <div class="hero-grid"></div>
+
+        </section>
+
+
+        <!-- CAMPUS EXPLORER -->
+        <section class="workspace" id="campus-map">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        INTERACTIVE DIRECTORY
+                    </div>
+
+                    <h2>
+                        Campus <em>explorer</em>
+                    </h2>
+                </div>
+
+                <div class="map-hint">
+                    ↖ DRAG TO ROTATE · SCROLL TO ZOOM
+                    · SELECT A BUILDING
+                </div>
+
+            </div>
+
+
+            <div class="explorer-layout">
+
+                <!-- 3D MAP -->
+                <div class="map-card">
+
+                    <div class="map-topline">
+                        <div>
+                            <span class="map-live-dot"></span>
+                            SST CAMPUS / 3D VIEW
+                        </div>
+
+                        <div class="map-coordinates">
+                            CAMPUS MODEL · DEMO
+                        </div>
+                    </div>
+
+                    <div id="campusScene"
+                        class="campus-scene">
+
+                        <div class="scene-loading"
+                            id="sceneLoading">
+
+                            <span class="loader"></span>
+                            Preparing campus model...
+
+                        </div>
+
+                        <div class="scene-label">
+                            SST CAMPUS
+                        </div>
+
+                        <div class="scene-controls">
+                            ↻ DRAG TO EXPLORE
+                        </div>
+
+                    </div>
+
+                    <div class="map-legend">
+
+                        <span>
+                            <i class="legend-dot open"></i>
+                            Listed as open
+                        </span>
+
+                        <span>
+                            <i class="legend-dot closed"></i>
+                            Listed as closed
+                        </span>
+
+                        <span class="legend-note">
+                            Sample campus model · not to scale
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS PANEL -->
+                <aside class="detail-column">
+
+                    <!-- SEARCH -->
+                    <div class="search-card">
+
+                        <label for="facilitySearch">
+                            FIND A PLACE
+                        </label>
+
+                        <div class="search-input-wrap">
+
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="facilitySearch"
+                                placeholder="Search facilities..."
+                                autocomplete="off">
+
+                            <kbd>⌘ K</kbd>
+
+                        </div>
+
+                        <div id="searchResults"
+                            class="search-results">
+                        </div>
+
+                    </div>
+
+
+                    <!-- FACILITY DETAILS -->
+                    <div class="detail-card"
+                        id="facilityDetail">
+
+                        <div class="detail-kicker">
+                            FACILITY DETAILS
+                            <span>01 / 06</span>
+                        </div>
+
+                        <div class="detail-icon"
+                            id="detailIcon">
+                            ⌂
+                        </div>
+
+                        <h3 id="detailName">
+                            Select a building
+                        </h3>
+
+                        <p class="detail-category"
+                            id="detailCategory">
+                            Choose any building on the 3D map
+                        </p>
+
+                        <div class="status-row">
+
+                            <span class="status-chip"
+                                id="detailStatus">
+                                AWAITING SELECTION
+                            </span>
+
+                            <span class="hours"
+                                id="detailHours">
+                                —
+                            </span>
+
+                        </div>
+
+                        <p class="detail-description"
+                            id="detailDescription">
+                            Explore the campus model and select
+                            a facility to view its information.
+                        </p>
+
+                        <div class="detail-meta">
+
+                            <div>
+                                <span>LOCATION</span>
+                                <strong id="detailLocation">
+                                    SST Campus
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>FACILITY ID</span>
+                                <strong id="detailId">—</strong>
+                            </div>
+
+                        </div>
+
+                        <button id="favouriteButton"
+                            class="secondary-cta"
+                            disabled>
+
+                            <span>♡</span>
+                            Add to favourites
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- TIP -->
+                    <div class="quick-note">
+
+                        <span>✦</span>
+
+                        <p>
+                            <strong>Campus tip</strong>
+                            Select a 3D building or search
+                            a facility to see its details here.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- FACILITIES -->
+        <section class="facilities-section"
+            id="facilities">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        CAMPUS AT A GLANCE
+                    </div>
+
+                    <h2>
+                        Find your <em>space.</em>
+                    </h2>
+                </div>
+
+                <button id="showAllButton"
+                    class="text-button">
+
+                    VIEW ALL FACILITIES ↗
+
+                </button>
+
+            </div>
+
+            <div class="facility-grid"
+                id="facilityGrid">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="#" class="footer-brand">
+            CAMPUSVERSE
+        </a>
+
+        <span>
+            Designed to make campus life easier.
+        </span>
+
+        <span>
+            DEMO BUILD · SST CAMPUS
+        </span>
+
+    </footer>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
